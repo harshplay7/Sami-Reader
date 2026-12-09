@@ -343,6 +343,22 @@ TEST_F(BookIndexTest, BuildIndex_PreservesLastOpenedOrder) {
   EXPECT_EQ(BookIndex::instance().entries()[0].last_open_order, 7u);
 }
 
+TEST_F(BookIndexTest, BuildIndex_ListsUnreadableEpubByFileName) {
+  // A file that ends in .epub but can't be opened (here: not a ZIP at all)
+  // used to vanish from the Library after a rebuild. It's now listed under
+  // its file name instead.
+  fs::path books_dir = temp_dir_ / "books";
+  fs::create_directories(books_dir / "sub");
+  write_file((books_dir / "sub" / "My Current Book.epub").string(), "not a zip file");
+
+  BookIndex::instance().build_index(books_dir.string(), buf_);
+
+  ASSERT_EQ(BookIndex::instance().entries().size(), 1u);
+  const auto& e = BookIndex::instance().entries()[0];
+  EXPECT_EQ(e.title.view(BookIndex::instance().pool()), "My Current Book");
+  EXPECT_EQ(e.author.view(BookIndex::instance().pool()), "");
+}
+
 // ---------------------------------------------------------------------------
 // Load/save round-trip + parser robustness.
 // ---------------------------------------------------------------------------

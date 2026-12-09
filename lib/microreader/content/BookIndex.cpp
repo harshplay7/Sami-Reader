@@ -213,6 +213,15 @@ void BookIndex::set_last_opened(std::string_view path, uint32_t order) {
   }
 }
 
+// "/sdcard/books/My Book.epub" -> "My Book"
+std::string BookIndex::file_stem_(const std::string& path) {
+  const size_t slash = path.find_last_of('/');
+  std::string name = slash == std::string::npos ? path : path.substr(slash + 1);
+  if (name.size() > 5)
+    name.resize(name.size() - 5);  // ".epub" (build_index only passes .epub paths)
+  return name;
+}
+
 void BookIndex::build_index(const std::string& root_dir, DrawBuffer& buf) {
   std::vector<std::pair<std::string, uint32_t>> old_orders;
   for (const auto& e : entries_)
@@ -237,16 +246,28 @@ void BookIndex::build_index(const std::string& root_dir, DrawBuffer& buf) {
       return;
     buf.show_loading("Indexing...", total > 0 ? 10 + (done * 90 / total) : 10);
     book.close();
+    std::string title;
+    std::string author;
     if (book.open(path.c_str(), buf.scratch_buf1(), buf.scratch_buf2(), false) == EpubError::Ok) {
       auto meta = book.metadata();
-      const std::string author = meta.author.value_or("");
-      add_entry(path, meta.title, author);
-      const std::string key = std::string(meta.title) + '\x01' + author;
-      for (const auto& old : old_orders) {
-        if (old.first == key) {
-          entries_.back().last_open_order = old.second;
-          break;
-        }
+      title = std::string(meta.title);
+      author = meta.author.value_or("");
+    } else {
+      // Don't drop a book just because its metadata couldn't be read here
+      // (an unusual EPUB, or not enough free memory at this moment): list it
+      // under its file name so it can still be found, and opened if the
+      // reader manages to. Without this, a rebuild silently loses books.
+      MR_LOGW("index", "build_index: couldn't read '%s', listing it by file name", path.c_str());
+      title = file_stem_(path);
+    }
+    if (title.empty())
+      title = file_stem_(path);
+    add_entry(path, title, author);
+    const std::string key = title + '\x01' + author;
+    for (const auto& old : old_orders) {
+      if (old.first == key) {
+        entries_.back().last_open_order = old.second;
+        break;
       }
     }
     book.close();
