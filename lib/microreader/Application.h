@@ -26,6 +26,7 @@
 #include "screens/StatsCalendarScreen.h"
 #include "screens/TextInputScreen.h"
 #include "screens/WifiMenuScreen.h"
+#include "screens/FirmwareScreen.h"
 #include "screens/demo/BouncingBallDemo.h"
 #include "screens/demo/GrayscaleDemo.h"
 #include "stats/ReadingStats.h"
@@ -50,6 +51,7 @@ enum class ScreenId : uint8_t {
   TextInput,
   FileTransfer,
   Home,
+  Firmware,
 };
 
 class Application {
@@ -407,6 +409,7 @@ class Application {
   FinishedBooks finished_books_;
   BookProgress book_progress_;
   WifiMenuScreen wifi_menu_;
+  FirmwareScreen firmware_screen_;
   TextInputScreen text_input_;
   FileTransferScreen file_transfer_;
   SavedWifi saved_wifi_;

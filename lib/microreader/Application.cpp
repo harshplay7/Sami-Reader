@@ -54,6 +54,7 @@ void Application::start(DrawBuffer& buf, IRuntime& runtime) {
   date_time_.set_app(this);
   finished_screen_.set_app(this);
   wifi_menu_.set_app(this);
+  firmware_screen_.set_app(this);
   text_input_.set_app(this);
   file_transfer_.set_app(this);
 
@@ -341,6 +342,8 @@ IScreen* microreader::Application::screen_for_(ScreenId id) {
       return &text_input_;
     case ScreenId::FileTransfer:
       return &file_transfer_;
+    case ScreenId::Firmware:
+      return &firmware_screen_;
 
 #ifdef MICROREADER_ENABLE_DEMOS
     case ScreenId::BouncingBall:

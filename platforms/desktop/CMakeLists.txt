@@ -98,6 +98,8 @@ add_library(microreader_core STATIC
     ${CMAKE_CURRENT_SOURCE_DIR}/../../lib/microreader/screens/SleepScreens.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../lib/microreader/screens/TextInputScreen.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../lib/microreader/screens/WifiMenuScreen.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/../../lib/microreader/screens/FirmwareScreen.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/../../lib/microreader/firmware/FirmwareImage.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../../lib/microreader/screens/FileTransferScreen.cpp
 )
 target_include_directories(microreader_core PUBLIC

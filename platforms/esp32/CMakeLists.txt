@@ -26,6 +26,8 @@ set(lib_sources
     ${LIB}/screens/SleepScreens.cpp
     ${LIB}/screens/TextInputScreen.cpp
     ${LIB}/screens/WifiMenuScreen.cpp
+    ${LIB}/screens/FirmwareScreen.cpp
+    ${LIB}/firmware/FirmwareImage.cpp
     ${LIB}/screens/FileTransferScreen.cpp
     ${LIB}/net/FileServer.cpp
     ${LIB}/net/Dns.cpp

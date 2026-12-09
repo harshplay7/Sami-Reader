@@ -83,6 +83,8 @@ add_library(microreader_content STATIC
     ${LIB_DIR}/net/FileServer.cpp
     ${LIB_DIR}/net/Dns.cpp
     ${LIB_DIR}/net/SavedWifi.cpp
+    # Install Firmware: image checks
+    ${LIB_DIR}/firmware/FirmwareImage.cpp
 )
 target_include_directories(microreader_content PUBLIC
     ${CMAKE_CURRENT_SOURCE_DIR}/../lib
@@ -111,6 +113,7 @@ add_library(microreader_core STATIC
     ${CMAKE_CURRENT_SOURCE_DIR}/../lib/microreader/screens/SleepScreens.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../lib/microreader/screens/TextInputScreen.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../lib/microreader/screens/WifiMenuScreen.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/../lib/microreader/screens/FirmwareScreen.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/../lib/microreader/screens/FileTransferScreen.cpp
 )
 target_include_directories(microreader_core PUBLIC
@@ -138,6 +141,7 @@ add_executable(unit_tests
     unit/NavigationTest.cpp
     unit/HyphenationTest.cpp
     unit/BmpSleepConverterTest.cpp
+    unit/FirmwareImageTest.cpp
     unit/BookIndexTest.cpp
     unit/ReadingStatsTest.cpp
     unit/FinishedBooksTest.cpp
