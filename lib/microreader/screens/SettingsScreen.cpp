@@ -292,6 +292,15 @@ void SettingsScreen::on_start() {
     add_item("Rebuild Book Index");
   }
 
+  // Install firmware from the SD card into the other slot (no USB needed).
+  // X4 and X3 (ESP32-C3) only for now: untested on the S3 readers, and the
+  // Picco has a single app slot.
+  idx_install_firmware_ = -1;
+#if defined(ESP_PLATFORM) && !defined(MICROREADER_X4C) && !defined(MICROREADER_X4PRO) && !defined(MICROREADER_PICCO)
+  idx_install_firmware_ = count();
+  add_item("Install Firmware");
+#endif
+
 // Developer tools for the X4's font space and firmware slots. Not on the X3,
 // X4 Classic or X4 Pro: their built-in fonts don't use the font space (which
 // may hold the original firmware's data there), and booting the other
@@ -349,6 +358,10 @@ void SettingsScreen::on_select(int index) {
 #endif
   if (index == idx_wifi_) {
     app_->push_screen(ScreenId::Wifi);
+    return;
+  }
+  if (index == idx_install_firmware_) {
+    app_->push_screen(ScreenId::Firmware);
     return;
   }
   if (index == idx_stats_) {

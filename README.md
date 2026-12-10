@@ -190,6 +190,8 @@ Your books, reading positions and settings live on the SD card and are kept.
 
 **Going back (X4):** the flasher installs Sami next to your previous firmware. **Settings → Switch to app0 / app1** (at the very bottom) restarts into the other one. On the X3, X4 Classic and X4 Pro, flash the old firmware again with the web flasher.
 
+**Installing firmware without a cable (X4 and X3):** **Settings → Install Firmware** installs a `.bin` file from the top folder of the SD card into the reader's other firmware slot. It's for readers whose USB port can't be used for flashing, and for updating Sami (or switching to another firmware) from a phone. Copy the file onto the card, or upload it with Wi-Fi Transfer, then pick it from the list. Before it changes anything, Sami reads the whole file and checks it: the chip it's for, its checksum and SHA-256, and that it fits in the slot. Sami refuses its own build for another reader, such as the X4 file on an X3. Then it copies the file into the other slot (about a minute), reads it back, checks the copy again, and only then restarts into it. If anything fails part-way, the reader still starts Sami. The new firmware replaces whatever was in the other slot. Check that a firmware that isn't Sami is made for your reader: on a reader that can't be flashed over USB, a firmware that doesn't work may leave no way back except the bootloader's own SD-card recovery.
+
 **Which version do I have?** It's under the title in Settings, e.g. *Build 11 (2.0-dev…)*.
 
 ### Installing on the Boox Picco
